@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Rostelecom SkyCam Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Экран загрузки (Boot Logo) -->
+  <div id="boot-screen">
+    <img src="img/rostelecom.png" alt="Ростелеком" class="boot-logo">
+    <div class="boot-sub">SkyCam Custom Edition</div>
+  </div>
+
+  <!-- Верхняя панель -->
+  <div class="header">
+    <div class="brand-box">
+      <img src="img/rostelecom.png" alt="Ростелеком" class="brand-logo">
+    </div>
+    <div class="clock" id="clock">18:00</div>
+  </div>
+
+  <!-- Сетка плиток 3x2 -->
+  <div class="grid-container">
+    
+    <!-- Ряд 1 -->
+    <div class="row">
+      <div class="item active" data-action="skycam_tv">
+        <div class="card card-white">
+          <img src="img/skycam.jpg" alt="SkycamTV" class="card-img">
+        </div>
+        <div class="label">SkycamTV</div>
+      </div>
+
+      <div class="item" data-action="media">
+        <div class="card card-white">
+          <img src="img/media.jpg" alt="Media" class="card-img">
+        </div>
+        <div class="label">Media</div>
+      </div>
+
+      <div class="item" data-action="youtube">
+        <div class="card card-white">
+          <img src="img/youtube.jpeg" alt="YouTube" class="card-img">
+        </div>
+        <div class="label">YouTube</div>
+      </div>
+    </div>
+
+    <!-- Ряд 2 -->
+    <div class="row">
+      <div class="item" data-action="settings">
+        <div class="card card-white">
+          <img src="img/settings.jpg" alt="Настройки" class="card-img">
+        </div>
+        <div class="label">Настройки</div>
+      </div>
+
+      <div class="item" data-action="add">
+        <div class="card card-white">
+          <img src="img/add.jpeg" alt="Добавить" class="card-img">
+        </div>
+        <div class="label">Добавить</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
