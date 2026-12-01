@@ -1,3 +1,9 @@
+// Скрываем заставку через 3 секунды в первую очередь
+setTimeout(function() {
+  var boot = document.getElementById('boot-screen');
+  if (boot) boot.style.display = 'none';
+}, 3000);
+
 var grid = [];
 var curRow = 0;
 var curCol = 0;
@@ -34,6 +40,7 @@ function loadCustomTiles() {
   var tiles = JSON.parse(saved);
   var row2 = document.getElementById('row-2');
   var btnAdd = document.getElementById('btn-add');
+  if (!row2 || !btnAdd) return;
 
   for (var i = 0; i < tiles.length; i++) {
     var div = document.createElement('div');
@@ -54,8 +61,10 @@ function loadCustomTiles() {
 }
 
 function openModal() {
+  var modal = document.getElementById('add-modal');
+  if (!modal) return;
   isModalOpen = true;
-  document.getElementById('add-modal').style.display = 'flex';
+  modal.style.display = 'flex';
   document.getElementById('new-title').value = '';
   document.getElementById('new-url').value = 'http://';
   document.getElementById('new-img').value = 'img/';
@@ -63,28 +72,35 @@ function openModal() {
 }
 
 function closeModal() {
+  var modal = document.getElementById('add-modal');
+  if (!modal) return;
   isModalOpen = false;
-  document.getElementById('add-modal').style.display = 'none';
+  modal.style.display = 'none';
 }
 
-document.getElementById('save-tile').onclick = function() {
-  var title = document.getElementById('new-title').value.trim();
-  var url = document.getElementById('new-url').value.trim();
-  var img = document.getElementById('new-img').value.trim();
-  if (!title || !url) return;
+var saveBtn = document.getElementById('save-tile');
+if (saveBtn) {
+  saveBtn.onclick = function() {
+    var title = document.getElementById('new-title').value.trim();
+    var url = document.getElementById('new-url').value.trim();
+    var img = document.getElementById('new-img').value.trim();
+    if (!title || !url) return;
+    if (img === 'img/') img = '';
 
-  if (img === 'img/') img = '';
+    var saved = localStorage.getItem('custom_tiles');
+    var tiles = saved ? JSON.parse(saved) : [];
+    tiles.push({ title: title, url: url, img: img });
+    localStorage.setItem('custom_tiles', JSON.stringify(tiles));
 
-  var saved = localStorage.getItem('custom_tiles');
-  var tiles = saved ? JSON.parse(saved) : [];
-  tiles.push({ title: title, url: url, img: img });
-  localStorage.setItem('custom_tiles', JSON.stringify(tiles));
+    closeModal();
+    location.reload();
+  };
+}
 
-  closeModal();
-  location.reload();
-};
-
-document.getElementById('cancel-tile').onclick = closeModal;
+var cancelBtn = document.getElementById('cancel-tile');
+if (cancelBtn) {
+  cancelBtn.onclick = closeModal;
+}
 
 document.onkeydown = function(e) {
   e = e || window.event;
@@ -133,7 +149,8 @@ function updateClock() {
   var now = new Date();
   var h = ('0' + now.getHours()).slice(-2);
   var m = ('0' + now.getMinutes()).slice(-2);
-  document.getElementById('clock').innerHTML = h + ':' + m;
+  var clockEl = document.getElementById('clock');
+  if (clockEl) clockEl.innerHTML = h + ':' + m;
 }
 
 loadCustomTiles();
@@ -141,8 +158,3 @@ rebuildGrid();
 updateFocus();
 setInterval(updateClock, 1000);
 updateClock();
-
-setTimeout(function() {
-  var boot = document.getElementById('boot-screen');
-  if (boot) boot.style.display = 'none';
-}, 3000);
