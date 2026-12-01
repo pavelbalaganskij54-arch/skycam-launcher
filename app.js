@@ -13,7 +13,7 @@ var routes = {
   skycam_tv: 'tv.html',
   media: 'media.html',
   settings: 'settings.html',
-  youtube: 'https://yewtu.be'
+  youtube: 'https://piped.video'
 };
 
 function rebuildGrid() {
