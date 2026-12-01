@@ -3,7 +3,6 @@ var curRow = 0;
 var curCol = 0;
 var isModalOpen = false;
 
-// Ссылки на разделы (сюда впишем точные пути из SkyCam)
 var routes = {
   skycam_tv: 'tv.html',
   media: 'media.html',
